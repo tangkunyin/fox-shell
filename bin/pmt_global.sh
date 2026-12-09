@@ -15,29 +15,23 @@
 
 sudo corepack enable
 sudo corepack prepare yarn@latest
-sudo corepack prepare pnpm@11.28.10 --activate
+sudo corepack prepare pnpm@11.28.13 --activate
 
 pnpm setup
 pnpm add -g @antfu/ni
 
 # ------- need to be installed globally ------
 globalDeps=(
-    # Lang
-    #typescript
+    #AI
+    @earendil-works/pi-coding-agent
 
     # Dev tools
-    zx
-    cloc
-    commitizen
-    gitmoji-cli
-    git-cz
     nrm
     npm-check-updates
     taze
 
     ## frontend frameworks
     create-next-app
-    create-tauri-app
 
     ## backend services
     pm2
@@ -55,7 +49,7 @@ function niGlobalInstall() {
     echo "======= 本次通过 'ni -g' 共计需要安装依赖 ${#globalDeps[*]} 个，请耐心等待 ======="
     for dependency in ${globalDeps[*]}
     do
-        ni -g $dependency
+        ni -g --ignore-scripts $dependency
     done
 }
 
